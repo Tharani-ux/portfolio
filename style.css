@@ -1,0 +1,254 @@
+:root {
+  --bg: #0a0a0a;
+  --card-bg: #141414;
+  --accent: #3b82f6;
+  --text-main: #ffffff;
+  --text-dim: #a1a1aa;
+  --border: #27272a;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  cursor: crosshair;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Grain */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.04;
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 2rem;
+}
+
+/* Nav */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem;
+  font-family: var(--font-heading);
+}
+
+/* Hero */
+.hero {
+  padding: 15vh 0 10vh;
+}
+
+.pre-title {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 0.9;
+}
+
+.hero-role {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--text-dim);
+}
+
+.hero-description {
+  max-width: 600px;
+  color: var(--text-dim);
+  margin-bottom: 2.5rem;
+}
+
+/* Buttons */
+.btn {
+  padding: 1rem 2rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn.primary {
+  background: var(--text-main);
+  color: var(--bg);
+}
+
+.btn.secondary {
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  margin-left: 1rem;
+}
+
+.btn:hover {
+  filter: invert(1);
+}
+
+/* Sections */
+.section-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  padding: 100px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  gap: 1rem;
+}
+
+.index {
+  color: var(--accent);
+  font-family: var(--font-heading);
+}
+
+/* Projects */
+.project-item {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  transition: 0.4s;
+}
+
+.project-item:hover {
+  padding-left: 1rem;
+  background: #111;
+}
+
+.project-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: 0.3s;
+}
+
+.project-item:hover .project-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-actions a {
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Experience */
+.experience-meta {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.experience-item ul {
+  padding-left: 1.2rem;
+  color: var(--text-dim);
+}
+
+/* Principles */
+.principles p {
+  color: var(--text-dim);
+  margin-bottom: 0.6rem;
+}
+
+/* Contact Card */
+.contact-card {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 1.2rem;
+  width: 240px;
+  z-index: 100;
+}
+
+.contact-card a {
+  display: block;
+  color: var(--text-dim);
+  text-decoration: none;
+  margin: 0.4rem 0;
+}
+
+.contact-title {
+  font-family: var(--font-heading);
+  margin-bottom: 0.5rem;
+}
+
+/* Footer */
+.footer-cta {
+  border-top: 1px solid var(--border);
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+@media (max-width: 768px) {
+  .section-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .project-item {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .contact-card {
+    position: static;
+    margin: 2rem auto;
+  }
+}
+.hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (max-width: 480px) {
+
+  .hero {
+    padding: 12vh 0 8vh;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero-role {
+    font-size: 1.4rem;
+  }
+
+  .btn {
+    padding: 0.8rem 1.4rem;
+  }
+
+  .project-item {
+    padding: 1.5rem 0;
+  }
+
+  .contact-card {
+    width: calc(100% - 2rem);
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
